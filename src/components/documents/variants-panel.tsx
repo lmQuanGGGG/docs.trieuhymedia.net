@@ -11,7 +11,7 @@ import { useWorkspace } from "@/lib/store/workspace-store";
 import { useApiErrorToast } from "@/lib/use-api-error";
 import type { DocumentItem } from "@/types";
 
-const ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,image/*";
+const ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,image/*,.html,.htm,text/html";
 
 /** Quản lý bản dịch theo ngôn ngữ của một tài liệu */
 export function VariantsPanel({ document: doc }: { document: DocumentItem }) {

@@ -114,7 +114,8 @@
     "xlsx": "Excel",
     "image": "Image",
     "link": "External link",
-    "video": "Video"
+    "video": "Video",
+    "html": "HTML page"
   },
   "statuses": {
     "draft": "Draft",
@@ -270,7 +271,7 @@
       "description": "Choose a file and fill in the details. This version only records file details in the session; nothing is uploaded to the server yet.",
       "dropzone": "Drag and drop a file here",
       "browse": "or browse your device",
-      "hint": "PDF, Word, PowerPoint, Excel, images, MP4/MOV video — up to 2 GB",
+      "hint": "PDF, Word, PowerPoint, Excel, images, MP4/MOV video, HTML pages — up to 2 GB",
       "file": "File",
       "titleLabel": "Title",
       "categoryLabel": "Category",
@@ -550,7 +551,8 @@
     "rowsTruncated": "Showing the first {count} rows only.",
     "convertedFromPptx": "This preview is a PDF converted from the PowerPoint file.",
     "languages": "Document language",
-    "original": "original"
+    "original": "original",
+    "htmlSandboxed": "This HTML page runs in an isolated frame: its scripts cannot access your account."
   },
   "errors": {
     "forbidden": "You don't have permission to do this.",

@@ -19,6 +19,7 @@ const MIME_BY_TYPE: Record<DocumentType, string> = {
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   image: "",
   video: "video/mp4",
+  html: "text/html",
   link: "text/uri-list",
 };
 
@@ -30,6 +31,7 @@ export function inferType(name: string, mime: string): DocumentType {
   if (n.endsWith(".xls") || n.endsWith(".xlsx") || n.endsWith(".csv")) return "xlsx";
   if (mime.startsWith("image/")) return "image";
   if (mime.startsWith("video/") || /\.(mp4|m4v|mov|webm)$/.test(n)) return "video";
+  if (mime === "text/html" || /\.html?$/.test(n)) return "html";
   throw new ApiError("bad_request", "unsupported file type");
 }
 

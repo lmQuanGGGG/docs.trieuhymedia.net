@@ -20,7 +20,7 @@ import { inferTypeFromFile } from "./file-type";
 import { MetaSelectFields } from "./meta-fields";
 import { uploadSchema } from "./schemas";
 
-const ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,image/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm";
+const ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,image/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm,.html,.htm,text/html";
 
 export function UploadDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const t = useTranslations();

@@ -10,6 +10,7 @@ function variantType(key: string, mime: string | null): DocumentType {
   if (k.endsWith(".pptx") || k.endsWith(".ppt")) return "pptx";
   if (k.endsWith(".xlsx") || k.endsWith(".xls") || k.endsWith(".csv")) return "xlsx";
   if (mime?.startsWith("image/")) return "image";
+  if (k.endsWith(".html") || k.endsWith(".htm") || mime?.startsWith("text/html")) return "html";
   return "pdf";
 }
 

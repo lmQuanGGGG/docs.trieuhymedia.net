@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Ground, block, roundRect, solid, tone } from "./geometry";
 import { lines, sheet } from "./parts";
 
-export type FileIcon3DType = "pdf" | "docx" | "pptx" | "xlsx" | "image" | "video" | "link";
+export type FileIcon3DType = "pdf" | "docx" | "pptx" | "xlsx" | "image" | "video" | "html" | "link";
 
 const FILES: Record<FileIcon3DType, { color: string; label: string }> = {
   pdf: { color: "#B4434B", label: "PDF" },
@@ -12,6 +12,7 @@ const FILES: Record<FileIcon3DType, { color: string; label: string }> = {
   xlsx: { color: "#3F7D58", label: "XLS" },
   image: { color: "#8A6A3B", label: "IMG" },
   video: { color: "#1F6F8B", label: "MP4" },
+  html: { color: "#6A4C93", label: "HTML" },
   link: { color: "#52525B", label: "URL" },
 };
 
@@ -48,6 +49,13 @@ function glyph(type: FileIcon3DType, fill: string): ReactElement {
       return <path d="M14.5 41.5 21 33l4.5 5.5 3-3.5 6 6.5Z" fill={fill} />;
     case "video":
       return <path d="M20 31.5v10l9-5Z" fill={fill} />;
+    case "html":
+      return (
+        <g fill="none" stroke={fill} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M19 32 14.5 36.5 19 41" />
+          <path d="M31 32 35.5 36.5 31 41" />
+        </g>
+      );
     case "link":
       return (
         <g fill="none" stroke={fill} strokeWidth={2.4}>
@@ -94,9 +102,9 @@ export function FileIcon3D({
           x={25}
           y={40.4}
           textAnchor="middle"
-          fontSize={13.5}
+          fontSize={label.length > 3 ? 11 : 13.5}
           fontWeight={800}
-          letterSpacing={0.2}
+          letterSpacing={label.length > 3 ? 0 : 0.2}
           fontFamily="var(--font-inter), ui-sans-serif, system-ui, sans-serif"
           fill={ink}
         >

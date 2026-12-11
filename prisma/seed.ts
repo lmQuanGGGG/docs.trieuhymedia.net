@@ -52,6 +52,7 @@ const SAMPLE_FILE: Record<DocumentType, string | null> = {
   XLSX: "bao-gia-san-xuat-mau.xlsx",
   IMAGE: "hy-garden-moodboard.svg",
   VIDEO: null,
+  HTML: null,
   LINK: null,
 };
 
@@ -68,6 +69,7 @@ const MIME: Record<DocumentType, string | null> = {
   XLSX: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   IMAGE: "image/svg+xml",
   VIDEO: "video/mp4",
+  HTML: "text/html",
   LINK: null,
 };
 
@@ -78,6 +80,7 @@ const EXT: Record<DocumentType, string> = {
   XLSX: "xlsx",
   IMAGE: "svg",
   VIDEO: "mp4",
+  HTML: "html",
   LINK: "",
 };
 

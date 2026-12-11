@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DocumentPreview } from "@/components/documents/document-preview";
 import { cn } from "@/lib/utils";
+import { HtmlReader } from "./html-reader";
 import type { DocumentItem } from "@/types";
 
 // Thư viện đọc tài liệu khá nặng: chỉ tải khi cần
@@ -52,6 +53,7 @@ export function DocumentReader({ document: d, onDownload }: { document: Document
   if (d.type === "xlsx" && d.fileUrl) return <XlsxReader url={d.fileUrl} />;
   if (d.type === "image" && d.fileUrl) return <ImageReader url={d.fileUrl} title={d.title} />;
   if (d.type === "video" && d.fileUrl) return <VideoReader url={d.fileUrl} title={d.title} />;
+  if (d.type === "html" && d.fileUrl) return <HtmlReader url={d.fileUrl} title={d.title} />;
 
   return <DocumentPreview document={d} onDownload={onDownload} />;
 }

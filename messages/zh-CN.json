@@ -114,7 +114,8 @@
     "xlsx": "Excel",
     "image": "图片",
     "link": "外部链接",
-    "video": "视频"
+    "video": "视频",
+    "html": "HTML 网页"
   },
   "statuses": {
     "draft": "草稿",
@@ -270,7 +271,7 @@
       "description": "选择文件并填写信息。当前版本仅在会话中记录文件信息，尚未上传到服务器。",
       "dropzone": "将文件拖放到此处",
       "browse": "或从设备中选择",
-      "hint": "PDF、Word、PowerPoint、Excel、图片、MP4/MOV 视频 — 最大 2 GB",
+      "hint": "PDF、Word、PowerPoint、Excel、图片、MP4/MOV 视频、HTML 网页 — 最大 2 GB",
       "file": "文件",
       "titleLabel": "标题",
       "categoryLabel": "分类",
@@ -550,7 +551,8 @@
     "rowsTruncated": "仅显示前 {count} 行。",
     "convertedFromPptx": "此预览为由 PowerPoint 文件转换的 PDF。",
     "languages": "文档语言",
-    "original": "原版"
+    "original": "原版",
+    "htmlSandboxed": "此 HTML 网页在隔离框架中运行，其脚本无法访问您的账户。"
   },
   "errors": {
     "forbidden": "你没有执行此操作的权限。",
