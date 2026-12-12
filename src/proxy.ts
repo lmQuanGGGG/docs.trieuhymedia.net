@@ -10,7 +10,7 @@ const intl = createMiddleware(routing);
 const PUBLIC_PATHS = [/^\/login\/?$/, /^\/share\//];
 
 function stripLocale(pathname: string): { locale: string; rest: string } | null {
-  const match = pathname.match(/^\/(vi|en|zh-CN)(\/.*)?$/);
+  const match = pathname.match(/^\/(vi|en|zh-CN|ko)(\/.*)?$/);
   return match ? { locale: match[1], rest: match[2] ?? "/" } : null;
 }
 

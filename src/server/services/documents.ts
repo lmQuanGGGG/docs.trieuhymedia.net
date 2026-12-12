@@ -194,7 +194,7 @@ export async function setStars(me: Member, ids: string[], starred: boolean): Pro
 /** Dùng khi cần dọn tệp của tài liệu bị xoá vĩnh viễn (chưa có UI) */
 export const purgeFiles = (id: string) => removePrefix(`documents/${id}`);
 
-export const SUPPORTED_LOCALES = ["vi", "en", "zh-CN"] as const;
+export const SUPPORTED_LOCALES = ["vi", "en", "zh-CN", "ko"] as const;
 
 /** Tải lên/thay bản dịch của tài liệu cho một ngôn ngữ */
 export async function upsertVariant(me: Member, id: string, locale: string, file: File) {

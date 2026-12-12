@@ -15,7 +15,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { type Locale, localeLabels, locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-const shortLabels: Record<Locale, string> = { vi: "VI", en: "EN", "zh-CN": "中" };
+const shortLabels: Record<Locale, string> = { vi: "VI", en: "EN", "zh-CN": "中", ko: "KO" };
 
 export function useChangeLocale() {
   const router = useRouter();

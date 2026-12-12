@@ -7,7 +7,7 @@ import { localeLabels, locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { SettingsCard } from "./settings-card";
 
-const samples = { vi: "Xin chào", en: "Hello", "zh-CN": "你好" } as const;
+const samples = { vi: "Xin chào", en: "Hello", "zh-CN": "你好", ko: "안녕하세요" } as const;
 
 export function LanguageSection() {
   const t = useTranslations("settings.language");
