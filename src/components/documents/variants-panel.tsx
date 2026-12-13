@@ -17,7 +17,7 @@ const ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,image/*,.html,.htm,te
 export function VariantsPanel({ document: doc }: { document: DocumentItem }) {
   const t = useTranslations("detail");
   const uiLocale = useLocale();
-  const { uploadVariant, deleteVariant } = useWorkspace();
+  const { uploadVariant, deleteVariant, replaceFile } = useWorkspace();
   const showError = useApiErrorToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const [target, setTarget] = useState<string | null>(null);
@@ -34,8 +34,13 @@ export function VariantsPanel({ document: doc }: { document: DocumentItem }) {
     if (!file || !target) return;
     setBusy(target);
     try {
-      await uploadVariant(doc.id, target, file);
-      toast.success(t("variantUploaded", { lang: label(target) }));
+      if (target === doc.locale) {
+        await replaceFile(doc.id, file);
+        toast.success(t("fileReplaced"));
+      } else {
+        await uploadVariant(doc.id, target, file);
+        toast.success(t("variantUploaded", { lang: label(target) }));
+      }
     } catch (error) {
       showError(error);
     } finally {
@@ -75,6 +80,15 @@ export function VariantsPanel({ document: doc }: { document: DocumentItem }) {
                   {isOriginal ? t("originalFile") : v ? formatBytes(v.sizeBytes, uiLocale) : t("noVariant")}
                 </span>
               </span>
+              {canEdit && isOriginal && doc.fileUrl ? (
+                busy === l ? (
+                  <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                ) : (
+                  <Button variant="ghost" size="sm" onClick={() => pick(l)} title={t("replaceFileHint")}>
+                    <RefreshCw /> {t("replaceFile")}
+                  </Button>
+                )
+              ) : null}
               {canEdit && !isOriginal ? (
                 busy === l ? (
                   <Loader2 className="size-4 animate-spin text-muted-foreground" />

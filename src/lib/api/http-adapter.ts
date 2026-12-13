@@ -106,6 +106,11 @@ export const httpApi: DocsApi = {
     form.set("locale", locale);
     return request(`/api/documents/${documentId}/variants`, { method: "POST", body: form });
   },
+  replaceFile: (documentId, file) => {
+    const form = new FormData();
+    form.set("file", file);
+    return request(`/api/documents/${documentId}/versions`, { method: "POST", body: form });
+  },
   deleteVariant: (documentId, locale) =>
     request(`/api/documents/${documentId}/variants/${encodeURIComponent(locale)}`, { method: "DELETE" }),
   getShare: (documentId) => request(`/api/documents/${documentId}/share`),

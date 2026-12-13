@@ -194,6 +194,36 @@ export async function setStars(me: Member, ids: string[], starred: boolean): Pro
 /** Dùng khi cần dọn tệp của tài liệu bị xoá vĩnh viễn (chưa có UI) */
 export const purgeFiles = (id: string) => removePrefix(`documents/${id}`);
 
+/**
+ * Thay tệp gốc bằng phiên bản mới: giữ nguyên tài liệu (id, link chia sẻ, bản dịch, quyền),
+ * tệp cũ vẫn nằm trong lịch sử phiên bản.
+ */
+export async function replaceDocumentFile(me: Member, id: string, file: File) {
+  const doc = await loadDocument(me, id);
+  assert(canEdit(me, doc));
+  if (!doc.fileUrl) throw new ApiError("bad_request", "no file");
+  if (file.size > MAX_UPLOAD_BYTES) throw new ApiError("bad_request", "file too large");
+  const type = inferType(file.name, file.type);
+  const sent = file.type && file.type !== "application/octet-stream" ? file.type : MIME_BY_TYPE[type];
+  const last = await db.documentVersion.aggregate({ where: { documentId: id }, _max: { version: true } });
+  const version = (last._max.version ?? 0) + 1;
+  const key = `documents/${id}/v${version}-${Date.now().toString(36)}-${safeFileName(file.name)}`;
+  await saveFile(key, new Uint8Array(await file.arrayBuffer()));
+  await db.document.update({
+    where: { id },
+    data: {
+      type: typeFromDto[type],
+      fileUrl: key,
+      previewUrl: type === "pdf" ? key : null,
+      mimeType: sent || null,
+      sizeBytes: BigInt(file.size),
+      versions: { create: { version, fileUrl: key, sizeBytes: BigInt(file.size), note: file.name, createdById: me.id } },
+    },
+  });
+  await logActivity({ actorId: me.id, action: "UPDATED", targetType: "document", targetName: doc.title, documentId: id, metadata: { version } });
+  return dto(me, await loadDocument(me, id));
+}
+
 export const SUPPORTED_LOCALES = ["vi", "en", "zh-CN", "ko"] as const;
 
 /** Tải lên/thay bản dịch của tài liệu cho một ngôn ngữ */

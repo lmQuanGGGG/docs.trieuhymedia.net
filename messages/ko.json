@@ -375,8 +375,11 @@
     "addVariant": "추가",
     "replaceVariant": "{lang} 버전 교체",
     "removeVariant": "{lang} 버전 삭제",
+    "replaceFile": "파일 교체",
+    "replaceFileHint": "새 버전을 올립니다. 공유 링크와 번역본은 그대로 유지됩니다",
     "variantUploaded": "{lang} 버전을 추가했습니다",
     "variantRemoved": "{lang} 버전을 삭제했습니다",
+    "fileReplaced": "파일을 교체했습니다. 공유 링크는 그대로입니다",
     "statusUpdated": "상태가 “{status}”(으)로 변경되었습니다"
   },
   "publicShare": {

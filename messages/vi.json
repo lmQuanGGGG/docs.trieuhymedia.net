@@ -375,8 +375,11 @@
     "addVariant": "Thêm",
     "replaceVariant": "Thay bản {lang}",
     "removeVariant": "Xoá bản {lang}",
+    "replaceFile": "Thay tệp",
+    "replaceFileHint": "Tải phiên bản mới lên; link chia sẻ và bản dịch giữ nguyên",
     "variantUploaded": "Đã thêm bản {lang}",
     "variantRemoved": "Đã xoá bản {lang}",
+    "fileReplaced": "Đã thay tệp, link chia sẻ giữ nguyên",
     "statusUpdated": "Đã chuyển sang “{status}”"
   },
   "publicShare": {

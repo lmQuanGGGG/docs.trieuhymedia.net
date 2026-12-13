@@ -375,8 +375,11 @@
     "addVariant": "Add",
     "replaceVariant": "Replace {lang} version",
     "removeVariant": "Remove {lang} version",
+    "replaceFile": "Replace file",
+    "replaceFileHint": "Upload a new version; share links and translations stay the same",
     "variantUploaded": "{lang} version added",
     "variantRemoved": "{lang} version removed",
+    "fileReplaced": "File replaced; share links are unchanged",
     "statusUpdated": "Status changed to “{status}”"
   },
   "publicShare": {

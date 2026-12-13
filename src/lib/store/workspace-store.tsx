@@ -67,6 +67,7 @@ interface WorkspaceContextValue extends WorkspaceState {
   setVisibility: (id: string, visibility: Visibility) => Promise<void>;
   setStatus: (id: string, status: DocumentStatus) => Promise<void>;
   uploadVariant: (id: string, locale: string, file: File) => Promise<void>;
+  replaceFile: (id: string, file: File) => Promise<void>;
   deleteVariant: (id: string, locale: string) => Promise<void>;
   getShare: (id: string) => Promise<ShareSettings | null>;
   updateShare: (id: string, input: ShareInput) => Promise<ShareSettings>;
@@ -140,6 +141,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       setVisibility: (id, visibility) => mutate(async () => void (await api.setVisibility(id, visibility))),
       setStatus: (id, status) => mutate(async () => void (await api.setStatus(id, status))),
       uploadVariant: (id, locale, file) => mutate(async () => void (await api.uploadVariant(id, locale, file))),
+      replaceFile: (id, file) => mutate(async () => void (await api.replaceFile(id, file))),
       deleteVariant: (id, locale) => mutate(async () => void (await api.deleteVariant(id, locale))),
       getShare: (id) => api.getShare(id),
       updateShare: (id, input) => mutate(() => api.updateShare(id, input)),

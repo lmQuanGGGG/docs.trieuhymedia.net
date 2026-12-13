@@ -375,8 +375,11 @@
     "addVariant": "添加",
     "replaceVariant": "替换{lang}版本",
     "removeVariant": "删除{lang}版本",
+    "replaceFile": "替换文件",
+    "replaceFileHint": "上传新版本；分享链接和译本保持不变",
     "variantUploaded": "已添加{lang}版本",
     "variantRemoved": "已删除{lang}版本",
+    "fileReplaced": "文件已替换，分享链接不变",
     "statusUpdated": "状态已改为“{status}”"
   },
   "publicShare": {
